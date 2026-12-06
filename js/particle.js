@@ -17,7 +17,7 @@ const _tmpTarget = new THREE.Vector3();
 const _invMatrix = new THREE.Matrix4();
 
 /** FOCUS 模式下被选中照片飞到的位置（世界坐标）。 */
-const FOCUS_WORLD_POS = new THREE.Vector3(0, 2, 35);
+const FOCUS_WORLD_POS = new THREE.Vector3();
 
 export const particleSystem = [];
 
@@ -97,6 +97,8 @@ export class Particle {
         if (isFocused) {
             // 把世界坐标换算回 mainGroup 的局部坐标，这样树怎么转照片都停在镜头前
             _invMatrix.copy(mainGroup.matrixWorld).invert();
+            camera.getWorldDirection(FOCUS_WORLD_POS);
+            FOCUS_WORLD_POS.multiplyScalar(15).add(camera.position);
             target = _tmpTarget.copy(FOCUS_WORLD_POS).applyMatrix4(_invMatrix);
         } else if (mode === 'SCATTER' || mode === 'FOCUS') {
             target = this.posScatter;
