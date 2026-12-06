@@ -25,7 +25,7 @@ export function initUI() {
 
     window.addEventListener('keydown', onKeyDown);
 
-    if (!isDemoMode() && !hasSeenOnboarding()) toggleOnboarding(true);
+    // The HTML tutorial is shown on entry and dismissed explicitly.
 }
 
 /* ---------- 首次引导 ---------- */
