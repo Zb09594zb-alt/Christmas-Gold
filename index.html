@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
     <style>
-        .controls-wrapper, #onboarding { display: none !important; }
+        .controls-wrapper { display: none !important; }
         #webcam-wrapper { opacity: 0 !important; pointer-events: none !important; }
     </style>
     <meta charset="UTF-8">
@@ -13,9 +13,9 @@
 
     <!-- 分享到社交平台时的预览卡片 -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="Grand Luxury Tree · 手势控制 3D 圣诞树">
+    <meta property="og:title" content="Merry Christmas">
     <meta property="og:description" content="挥挥手就能让这棵粒子圣诞树炸裂成星云，还能把你的照片挂上去。Three.js + MediaPipe，纯前端。">
-    <meta property="og:url" content="https://timo8848.github.io/gesture-Christmas_tree-3d_with_photo/">
+    <meta property="og:url" content="https://zb09594zb-alt.github.io/Christmas-Gold/">
     <meta property="og:image" content="https://timo8848.github.io/gesture-Christmas_tree-3d_with_photo/assets/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -36,6 +36,10 @@
     }
     </script>
 <style>body,#loader{background:#100b05} h1{background:linear-gradient(#fff,#ffdc83);background-clip:text;-webkit-background-clip:text;text-shadow:0 0 40px #ffdc8388}.loader-text{color:#ffdc83}.spinner{border-top-color:#ffdc83}</style>
+<script>
+window.showTreeFallback=function(){var l=document.getElementById('loader');if(l)l.style.display='none';var c=document.getElementById('canvas-container');if(c)c.style.display='none';var f=document.getElementById('fallback-tree');if(f)f.style.display='flex';};
+window.setTimeout(function(){var l=document.getElementById('loader');if(l&&l.style.opacity!=='0')window.showTreeFallback();},18000);
+</script>
 </head>
 <body>
 
@@ -44,7 +48,7 @@
         <div class="loader-text">Loading Memories</div>
     </div>
 
-    <div id="canvas-container"></div>
+    <div id="canvas-container"></div><div id="fallback-tree" style="display:none;position:absolute;inset:18% 0 5%;align-items:center;justify-content:center;flex-direction:column;color:#ffdc83;gap:16px"><div style="font-size:100px">🎄</div><img id="fallback-photo" style="display:none;max-width:70%;max-height:45vh;object-fit:contain;border:2px solid #ffdc83" alt="圣诞回忆"><span id="fallback-hint">Merry Christmas</span></div><script>(function(){if(!window.fetch)return;fetch('./images/manifest.json').then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(a){if(!Array.isArray(a)||!a.length)return;var i=0,p=document.getElementById('fallback-photo');function show(){p.src='./images/'+encodeURIComponent(a[i]);p.style.display='block';}p.onclick=function(){i=(i+1)%a.length;show();};document.getElementById('fallback-hint').textContent='轻触照片切换';show();}).catch(function(){});})();</script>
 
     <div id="ui-layer">
         <h1>Merry Christmas</h1>
@@ -73,9 +77,9 @@
     </div>
 
     <!-- 首次进入的引导：不讲清楚要做什么手势，用户开了摄像头也只会发愣 -->
-    <div id="onboarding" hidden>
+    <div id="onboarding" style="z-index:110">
         <div class="onboarding-card">
-            <h2>用手势控制这棵树</h2>
+            <h2>圣诞树 · 玩法</h2>
             <ul class="gesture-list">
                 <li>
                     <span class="gesture-emoji">✊</span>
@@ -85,7 +89,7 @@
                 <li>
                     <span class="gesture-emoji">🖐️</span>
                     <strong>张开手掌</strong>
-                    <span>炸裂成星云，左右移动手掌转动视角</span>
+                    <span>散开星云，手掌偏左或偏右即可持续旋转</span>
                 </li>
                 <li>
                     <span class="gesture-emoji">🤏</span>
@@ -94,12 +98,13 @@
                 </li>
             </ul>
             <p class="onboarding-note">
-                没有摄像头也能玩：拖拽旋转、滚轮缩放，<kbd>T</kbd> / <kbd>S</kbd> 切换形态。
+                触屏：轻点依次散开、放大照片、恢复树形；滑动旋转。微信及 QQ 浏览器使用触屏模式。
             </p>
-            <button class="upload-btn onboarding-start" id="onboarding-close" type="button">开始</button>
+            <button class="upload-btn onboarding-start" id="onboarding-close" type="button">知道了</button>
         </div>
     </div>
 
+    <script>document.getElementById('onboarding-close').onclick=function(){document.getElementById('onboarding').hidden=true;};</script>
     <div id="webcam-wrapper">
         <video id="webcam" autoplay playsinline muted></video>
         <div id="debug-info">—</div>
@@ -109,7 +114,7 @@
     <script type="module">
 import { CONFIG } from './js/config.js';
 Object.assign(CONFIG.colors,{bg:0x100b05,fog:0x100b05,champagneGold:0xffdc83,deepGreen:0x78501b,accentRed:0xfff0bc});
-await import('./js/main.js');
+import('./js/main.js').catch(function(){window.showTreeFallback();});
 </script>
 </body>
 </html>
